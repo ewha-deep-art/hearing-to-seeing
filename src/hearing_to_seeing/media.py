@@ -118,12 +118,12 @@ def probe(media_path: str) -> dict:
     }
 
 
-def extract_wav(media_path: str, wav_path: str) -> str:
-    """Mono 16 kHz PCM — what WhisperX resamples to anyway, at a fraction of the upload."""
+def extract_wav(media_path: str, wav_path: str, rate: int = 16000) -> str:
+    """Mono PCM; 16 kHz is what WhisperX resamples to anyway, at a fraction of the upload."""
     run_tool([
         tool("ffmpeg"), "-y", "-loglevel", "error",
         "-i", media_path,
-        "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
+        "-vn", "-ac", "1", "-ar", str(rate), "-c:a", "pcm_s16le",
         wav_path,
     ])
     return wav_path

@@ -36,6 +36,7 @@ HEARTBEAT_SECONDS = 30.0
 
 # Files inside a clip's working directory.
 AUDIO = "audio.wav"
+SOUND_AUDIO = "sounds.wav"  # at the sound model's rate (sounds.RATE)
 
 
 class Worker:
@@ -138,7 +139,7 @@ class Worker:
             self.library.update(video_id, timings=dict(timings))
 
     def _run_steps(self, video_id: str, url: str, info: dict) -> None:
-        from hearing_to_seeing import pipeline
+        from hearing_to_seeing import pipeline, sounds
 
         title, channel = info.get("title"), info.get("channel")
         path = lambda name: self.path(video_id, name)  # noqa: E731
@@ -146,8 +147,9 @@ class Worker:
 
         # The video only matters to the review, which waits for STT anyway, and
         # the genre (a Gemini call) only to the catalogue: both run alongside,
-        # and STT starts as soon as the audio is in.
-        with ThreadPoolExecutor(max_workers=2) as fetch:
+        # and STT starts as soon as the audio is in — and with it the music and
+        # sound-effect captions, which need nothing else.
+        with ThreadPoolExecutor(max_workers=3) as fetch:
             video = fetch.submit(self._review_video, url, path(""))
             genre = fetch.submit(catalog.genre_of, info)
             with self._timed_step(video_id, "downloading", timings):
@@ -158,7 +160,9 @@ class Worker:
                 if probed["audio"] is None:
                     raise MediaToolError("오디오 트랙이 없는 파일입니다.")
                 media.extract_wav(audio_path, path(AUDIO))
+                media.extract_wav(audio_path, path(SOUND_AUDIO), rate=sounds.RATE)
                 self.library.update(video_id, duration=probed["duration"])
+            found = fetch.submit(sounds.detect, path(SOUND_AUDIO))
 
             with self._timed_step(video_id, "transcribing", timings):
                 # The title lets the speaker step look up the work's characters
@@ -177,7 +181,7 @@ class Worker:
         with self._timed_step(video_id, "finishing", timings):
             # The ASS files are generated from the transcript when requested.
             data = transcript.to_dict()
-            self.library.update(video_id, transcript=data, genre=genre.result(),
+            self.library.update(video_id, transcript=data, genre=genre.result(), sounds=found.result(),
                                 search_text=catalog.search_text(title, channel, data))
 
         self.library.update(video_id, status=READY, error=None)
@@ -204,6 +208,12 @@ def main(argv: list[str] | None = None) -> None:
                         help="seconds between looks at an empty queue")
     args = parser.parse_args(argv)
 
+    from hearing_to_seeing import sounds
+
+    # Loaded once here, not per clip; without it the clips go without
+    # music and sound-effect captions.
+    if sounds.load():
+        print("… 음악·효과음 모델 로드 완료", file=sys.stderr, flush=True)
     Worker(Library()).work(args.interval)
 
 

@@ -108,7 +108,7 @@ def fake_media(monkeypatch):
     runs = _Runs()
     infos = runs.infos
 
-    def touch(path, *_):
+    def touch(path, *_, **__):
         open(path, "wb").close()
         return path
 
@@ -131,8 +131,12 @@ def fake_media(monkeypatch):
     monkeypatch.setattr(media, "probe", lambda _: {"duration": 1.3, "video": "h264", "audio": "aac"})
     monkeypatch.setattr(media, "extract_wav", touch)
     monkeypatch.setattr("hearing_to_seeing.pipeline.run", run)
+    monkeypatch.setattr("hearing_to_seeing.sounds.detect", lambda wav: dict(SOUNDS, wav=wav))
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     return runs
+
+
+SOUNDS = {"model": "test", "captions": [{"start": 0.0, "end": 2.5, "text": "[음악]"}]}
 
 
 class _Runs(list):
@@ -230,6 +234,19 @@ def test_failed_job_drops_working_files(worker, fake_media, monkeypatch):
     monkeypatch.setattr("hearing_to_seeing.pipeline.run", lambda *_, **__: 1 / 0)
     video_id = _submit(worker)
     assert not os.path.exists(worker.path(video_id))
+
+
+def test_worker_stores_the_sound_captions(library, worker, fake_media):
+    clip = library.store.rows[_submit(worker)]
+    assert clip["sounds"]["captions"] == SOUNDS["captions"]
+    # From their own 32 kHz copy of the audio.
+    assert clip["sounds"]["wav"].endswith(convert.SOUND_AUDIO)
+
+
+def test_clip_is_ready_without_sound_captions(library, worker, fake_media, monkeypatch):
+    monkeypatch.setattr("hearing_to_seeing.sounds.detect", lambda wav: None)
+    clip = library.store.rows[_submit(worker)]
+    assert clip["status"] == "ready" and clip["sounds"] is None
 
 
 def test_url_run_records_step_timings(library, worker, fake_media):
