@@ -48,14 +48,15 @@ def cues(transcript: Transcript) -> list[dict]:
 
 
 def export(
-    transcript: Transcript, kind: str, effects: Effects = Effects(),
+    transcript: Transcript, kind: str, effects: Effects = Effects(), sounds: list[dict] = (),
 ) -> tuple[str, str, str]:
     """The transcript as a subtitle file: (content, filename suffix, media type).
 
-    `effects` are the viewer's choices (the plain file only takes `names`).
+    `effects` are the viewer's choices (the plain file only takes `names` and
+    `sounds`); `sounds` the music and sound-effect captions.
     """
     if kind == "ass":
-        return generate_ass(transcript, effects), ".ass", "text/plain; charset=utf-8"
+        return generate_ass(transcript, effects, sounds), ".ass", "text/plain; charset=utf-8"
     if kind == "plain":
-        return generate_plain_ass(transcript, effects=effects), ".plain.ass", "text/plain; charset=utf-8"
+        return generate_plain_ass(transcript, effects=effects, sounds=sounds), ".plain.ass", "text/plain; charset=utf-8"
     raise KeyError(kind)

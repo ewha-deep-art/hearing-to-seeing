@@ -192,7 +192,7 @@ def test_generate_ass_draws_every_style_in_the_bundled_font():
     header = generate_ass(Transcript(words=[_word("hi.", 0.0, 0.4)])).split("[Events]")[0]
     styles = [line for line in header.splitlines() if line.startswith("Style:")]
     assert [line.split(",")[0] for line in styles] == [
-        "Style: Default", "Style: Box", "Style: Fill", "Style: Pop",
+        "Style: Default", "Style: Box", "Style: Fill", "Style: Pop", "Style: Sound",
     ]
     assert all(line.split(",")[1] == FONT_NAME for line in styles)
 
@@ -249,6 +249,19 @@ def test_effects_from_off_turns_the_named_effects_off():
     assert Effects.from_off("wave, color") == Effects(wave=False, color=False)
     with pytest.raises(ValueError, match="unknown effects"):
         Effects.from_off("sparkle")
+
+
+def test_sound_captions_are_drawn_at_the_top_unless_turned_off():
+    transcript = Transcript(words=[_word("안녕.", 0.0, 0.5)])
+    sounds = [{"start": 1.0, "end": 3.5, "text": "[음악{\\b1}]"}]
+    kinetic = generate_ass(transcript, sounds=sounds)
+    plain = generate_plain_ass(transcript, sounds=sounds)
+    assert "Dialogue: 3,0:00:01.00,0:00:03.50,Sound,,0,0,0,,[음악b1]" in kinetic
+    assert "Dialogue: 0,0:00:01.00,0:00:03.50,Sound,,0,0,0,,[음악b1]" in plain
+    for content in (kinetic, plain):
+        style = next(line for line in content.splitlines() if line.startswith("Style: Sound,"))
+        assert style.split(",")[18] == "8"  # top centre
+    assert "Sound,," not in generate_ass(transcript, Effects(sounds=False), sounds)
 
 
 def test_turning_motion_off_draws_those_words_still():

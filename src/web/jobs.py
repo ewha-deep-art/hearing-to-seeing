@@ -130,3 +130,6 @@ class Library:
         if data is None:
             raise KeyError(video_id)
         return Transcript.from_dict(data)
+
+    def sounds(self, video_id: str) -> list[dict]:
+        return self.store.get_sounds(video_id)

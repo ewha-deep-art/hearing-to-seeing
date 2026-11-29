@@ -94,6 +94,8 @@ _BOLD = -1 if FONT_BOLD else 0
 #             speaker.py (`_pop_events`).
 # ASS moves and scales apply to a whole event, which is why layer 2 splits
 # words out instead of animating inside the line.
+# Sound is a non-speech caption, `[음악]` / `[웃음]`: white on the opaque box at
+# the top centre, clear of the dialogue, with no effects (`_sound_events`).
 _HEADER = f"""\
 [Script Info]
 Title: Hearing to Seeing
@@ -110,6 +112,7 @@ Style: Default,{FONT_NAME},{BASE_FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA
 Style: Box,{FONT_NAME},{BASE_FONT_SIZE},&H00000000,&H00000000,&H00000000,&H00000000,{_BOLD},0,0,0,100,100,0,0,3,{BOX_PAD},0,2,{MARGIN_H},{MARGIN_H},{MARGIN_V},1
 Style: Fill,{FONT_NAME},{BASE_FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,{_BOLD},0,0,0,100,100,0,0,1,0,0,2,{MARGIN_H},{MARGIN_H},{MARGIN_V},1
 Style: Pop,{FONT_NAME},{BASE_FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,{_BOLD},0,0,0,100,100,0,0,1,3,0,5,{MARGIN_H},{MARGIN_H},{MARGIN_V},1
+Style: Sound,{FONT_NAME},{BASE_FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,{_BOLD},0,0,0,100,100,0,0,3,{BOX_PAD},0,8,{MARGIN_H},{MARGIN_H},{MARGIN_V},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"""
@@ -123,14 +126,16 @@ class Effects:
     shouted and shrinking of whispered ones; a word whose motion
     is off is drawn still. `color` off draws every speaker in HIGHLIGHT_COLOUR,
     `fill` off draws the whole line in its colour from the start.
-    `names` off leaves out the speaker's name in front of the line. The timing
-    and layout are the same either way.
+    `names` off leaves out the speaker's name in front of the line, `sounds`
+    off the music and sound-effect captions. The timing and layout are the
+    same either way.
     """
     wave: bool = True
     volume: bool = True
     color: bool = True
     fill: bool = True
     names: bool = True
+    sounds: bool = True
 
     @classmethod
     def from_off(cls, off: str | None) -> "Effects":
@@ -558,7 +563,19 @@ def _name_leads(
     ]
 
 
-def generate_ass(transcript: Transcript, effects: Effects = Effects()) -> str:
+def _sound_events(sounds, effects: Effects, layer: int) -> list[str]:
+    """`[음악]`-style captions, each `{start, end, text}`, in the Sound style."""
+    if not effects.sounds:
+        return []
+    return [
+        _dialogue(s["start"], s["end"], "", "".join(c for c in s["text"] if c not in "{}\\\n"), "Sound", layer)
+        for s in sounds
+    ]
+
+
+def generate_ass(
+    transcript: Transcript, effects: Effects = Effects(), sounds: list[dict] = (),
+) -> str:
     if effects.color:
         color_map = speaker_colors(transcript)
     else:  # one colour for everyone; white only when nothing is wiped into it
@@ -579,17 +596,19 @@ def generate_ass(transcript: Transcript, effects: Effects = Effects()) -> str:
             pops = _pop_events(group, break_at, idx, color, start, end, effects, name_lead)
             for w_start, w_end, text in pops:
                 lines.append(_dialogue(w_start, w_end, speaker, text, "Pop", 2))
+    lines += _sound_events(sounds, effects, 3)
     return "\n".join(lines) + "\n"
 
 
 def generate_plain_ass(
     transcript: Transcript, font: str | None = None, effects: Effects = Effects(),
+    sounds: list[dict] = (),
 ) -> str:
     """The same subtitles as `generate_ass` in plain white at one size.
 
     A baseline for comparison: identical line breaks and timing, with the
     speaker colour, box, fill and volume motion left out. Of `effects` only
-    `names` applies.
+    `names` and `sounds` apply.
     """
     header = _HEADER
     if font:
@@ -599,6 +618,7 @@ def generate_plain_ass(
     for (group, start, end, _), name_lead in zip(events, _name_leads(events, transcript, effects)):
         text = _box_text(group, _row_break_index(group, name_lead), name_lead=name_lead).replace("...", "\u2026")
         lines.append(_dialogue(start, end, group[0].speaker, text))
+    lines += _sound_events(sounds, effects, 0)
     return "\n".join(lines) + "\n"
 
 

@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 GENRES = ("드라마", "영화", "애니메이션", "기타")
 
-# Everything but `transcript` and `search_text`.
+# Everything but `transcript`, `search_text` and `sounds`.
 COLUMNS = "id,youtube_id,title,channel,genre,duration,status,error,timings,created_at,submitted_at,heartbeat_at"
 TIMESTAMPS = ("created_at", "submitted_at", "heartbeat_at")
 
@@ -93,6 +93,13 @@ class SupabaseStore:
     def get_transcript(self, clip_id: str) -> dict | None:
         rows = self.table().select("transcript").eq("id", clip_id).execute().data
         return rows[0]["transcript"] if rows else None
+
+    def get_sounds(self, clip_id: str) -> list[dict]:
+        """Music and sound-effect captions, `[{start, end, text, ...}]`
+        (`sounds.captions`); none when the clip was not scanned."""
+        rows = self.table().select("sounds").eq("id", clip_id).execute().data
+        sounds = rows[0]["sounds"] if rows else None
+        return (sounds or {}).get("captions", [])
 
     def delete(self, clip_id: str) -> None:
         self.table().delete().eq("id", clip_id).execute()

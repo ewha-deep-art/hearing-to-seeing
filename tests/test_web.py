@@ -20,7 +20,7 @@ class MemoryStore:
         self.rows: dict[str, dict] = {}
 
     def _public(self, row):
-        return {k: copy.deepcopy(v) for k, v in row.items() if k not in ("transcript", "search_text")}
+        return {k: copy.deepcopy(v) for k, v in row.items() if k not in ("transcript", "search_text", "sounds")}
 
     def get(self, clip_id):
         row = self.rows.get(clip_id)
@@ -78,6 +78,10 @@ class MemoryStore:
         row = self.rows.get(clip_id)
         return copy.deepcopy(row["transcript"]) if row else None
 
+    def get_sounds(self, clip_id):
+        sounds = (self.rows.get(clip_id) or {}).get("sounds")
+        return copy.deepcopy((sounds or {}).get("captions", []))
+
     def delete(self, clip_id):
         del self.rows[clip_id]
 
@@ -108,7 +112,7 @@ def fake_media(monkeypatch):
     runs = _Runs()
     infos = runs.infos
 
-    def touch(path, *_):
+    def touch(path, *_, **__):
         open(path, "wb").close()
         return path
 
@@ -131,8 +135,12 @@ def fake_media(monkeypatch):
     monkeypatch.setattr(media, "probe", lambda _: {"duration": 1.3, "video": "h264", "audio": "aac"})
     monkeypatch.setattr(media, "extract_wav", touch)
     monkeypatch.setattr("hearing_to_seeing.pipeline.run", run)
+    monkeypatch.setattr("hearing_to_seeing.sounds.detect", lambda wav: dict(SOUNDS, wav=wav))
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     return runs
+
+
+SOUNDS = {"model": "test", "captions": [{"start": 0.0, "end": 2.5, "text": "[음악]"}]}
 
 
 class _Runs(list):
@@ -230,6 +238,19 @@ def test_failed_job_drops_working_files(worker, fake_media, monkeypatch):
     monkeypatch.setattr("hearing_to_seeing.pipeline.run", lambda *_, **__: 1 / 0)
     video_id = _submit(worker)
     assert not os.path.exists(worker.path(video_id))
+
+
+def test_worker_stores_the_sound_captions(library, worker, fake_media):
+    clip = library.store.rows[_submit(worker)]
+    assert clip["sounds"]["captions"] == SOUNDS["captions"]
+    # From their own 32 kHz copy of the audio.
+    assert clip["sounds"]["wav"].endswith(convert.SOUND_AUDIO)
+
+
+def test_clip_is_ready_without_sound_captions(library, worker, fake_media, monkeypatch):
+    monkeypatch.setattr("hearing_to_seeing.sounds.detect", lambda wav: None)
+    clip = library.store.rows[_submit(worker)]
+    assert clip["status"] == "ready" and clip["sounds"] is None
 
 
 def test_url_run_records_step_timings(library, worker, fake_media):
@@ -522,6 +543,16 @@ def test_subtitle_file_leaves_out_the_effects_turned_off(client, fake_media):
     assert "\\kf" in full and "\\move" in full
     assert "\\kf" not in calm and "\\move" not in calm
     assert client.get(f"/api/videos/{video_id}/files/ass?off=sparkle").status_code == 400
+
+
+def test_subtitle_file_carries_the_sound_captions(client, library, fake_media):
+    fake_media.infos[jobs.youtube_url("sssssssssss")] = _info("sssssssssss")
+    video_id = _post(client, "https://youtu.be/sssssssssss").json()["id"]
+    library.store.update(video_id, sounds={"captions": [{"start": 2.0, "end": 4.5, "text": "[음악]"}]})
+
+    for kind in ("ass", "plain"):
+        assert ",Sound,,0,0,0,,[음악]" in client.get(f"/api/videos/{video_id}/files/{kind}").text
+        assert "[음악]" not in client.get(f"/api/videos/{video_id}/files/{kind}?off=sounds").text
 
 
 def test_subtitle_download_keeps_a_korean_title(client, fake_media):
