@@ -19,8 +19,8 @@ const SUBTITLE_FONT = "/api/subtitle-font";
 const FRAME = { width: 1920, height: 1080 };
 // Effects the viewer can turn off one by one (converter/ass.py `Effects`); with
 // all of them off the boxed white lines stay, still.
-const EFFECTS = ["color", "fill", "volume", "wave", "names"];
-const KINETIC = EFFECTS.filter((e) => e !== "names");
+const EFFECTS = ["color", "fill", "volume", "wave", "names", "sounds"];
+const KINETIC = EFFECTS.filter((e) => e !== "names" && e !== "sounds");
 // Below this width the chips don't fit the control bar and move into the settings.
 const NARROW = matchMedia("(max-width: 600px)");
 // Subtitle size: the canvas scales about the lines' bottom-centre anchor (app.css).
@@ -334,7 +334,7 @@ function saveSubSettings() {
   try { localStorage[SETTINGS_KEY] = JSON.stringify(subs); } catch {}
 }
 
-// A subtitle file drawn with the viewer's settings (the plain one takes only "names").
+// A subtitle file drawn with the viewer's settings (the plain one takes only "names" and "sounds").
 function filePath(kind, params = {}, off = subs.off) {
   const query = new URLSearchParams(params);
   if (off.length) query.set("off", off.join(","));

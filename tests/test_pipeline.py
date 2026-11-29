@@ -62,7 +62,7 @@ def test_lookup_runs_while_stt_is_in_flight(monkeypatch, tmp_path, stt):
         assert looked_up.wait(timeout=5), "lookup did not run concurrently"
         return ["pass"], "ko"
 
-    def lookup_characters(title):
+    def lookup_characters(title, cache=None):
         looked_up.set()
         return [{"name": "기택"}]
 
@@ -93,7 +93,7 @@ def test_without_a_title_speakers_still_get_distinct_colours(tmp_path, stt):
 
 
 def test_the_review_watches_the_video_with_the_cast(monkeypatch, tmp_path, stt):
-    monkeypatch.setattr(pipeline, "lookup_characters", lambda title: [{"name": "기택"}])
+    monkeypatch.setattr(pipeline, "lookup_characters", lambda title, cache=None: [{"name": "기택"}])
 
     pipeline.run("a.wav", str(tmp_path / "a.ass"), title="기생충", media_path="a.mp4")
 
@@ -132,7 +132,7 @@ def test_a_reviewed_transcript_is_coloured_by_the_names_it_found(monkeypatch, tm
     seen = {}
     monkeypatch.setattr(pipeline, "review_transcript",
                         lambda *_: Review(reviewed, {"SPEAKER_00": "기택"}))
-    monkeypatch.setattr(pipeline, "lookup_characters", lambda title: [{"name": "기택"}])
+    monkeypatch.setattr(pipeline, "lookup_characters", lambda title, cache=None: [{"name": "기택"}])
 
     def assign_speaker_colors(transcript, characters, names):
         seen.update(transcript=transcript, names=names)
@@ -254,6 +254,53 @@ def test_lookup_characters_skips_the_title_call_when_the_wiki_names_the_work(fak
     monkeypatch.setattr(pipeline, "work_in_title", lambda title: "기생충")
     assert lookup_characters("기생충 – 명장면 (1/5)")[0]["name"] == "기택"
     assert fake.asked == ["characters"]
+
+
+class FakeCastCache:
+    def __init__(self, casts=None, broken=False):
+        self.casts = dict(casts or {})
+        self.broken = broken
+
+    def get_cast(self, work):
+        if self.broken:
+            raise ConnectionError("down")
+        return self.casts.get(work)
+
+    def put_cast(self, work, characters):
+        if self.broken:
+            raise ConnectionError("down")
+        self.casts[work] = characters
+
+
+def test_lookup_characters_reuses_a_cached_cast(fake_llm, monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve", lambda title, hint=None: pytest.fail("searched"))
+    fake = fake_llm(title={"title": "기생충"})
+    cache = FakeCastCache({"기생충": [{**_character("기택", None), "color": "#C0392B"}]})
+    cast = lookup_characters("기생충 명장면", cache)
+    assert fake.asked == ["title"]
+    assert cast[0]["name"] == "기택" and hue_distance(cast[0]["hue"], 29) < 5
+
+
+def test_lookup_characters_stores_a_new_cast(fake_llm, monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve", lambda title, hint=None: "<document/>")
+    fake_llm(title={"title": "기생충"}, characters={"characters": [{**_character("기택", None), "color": "#C0392B"}]})
+    cache = FakeCastCache()
+    lookup_characters("기생충 명장면", cache)
+    assert [c["name"] for c in cache.casts["기생충"]] == ["기택"]
+
+
+def test_lookup_characters_does_not_store_an_empty_cast(fake_llm, monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve", lambda title, hint=None: "<document/>")
+    fake_llm(title={"title": "기생충"}, characters={"characters": []})
+    cache = FakeCastCache()
+    lookup_characters("기생충 명장면", cache)
+    assert cache.casts == {}
+
+
+def test_lookup_characters_works_without_a_reachable_cache(fake_llm, monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve", lambda title, hint=None: "<document/>")
+    fake_llm(title={"title": "기생충"}, characters={"characters": [_character("기택", None)]})
+    assert lookup_characters("기생충 명장면", FakeCastCache(broken=True))[0]["name"] == "기택"
 
 
 def test_lookup_characters_needs_a_title_and_a_key(monkeypatch):

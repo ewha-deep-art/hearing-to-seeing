@@ -227,12 +227,31 @@ def assign_hues(labels: list[str], preferred: dict[str, float] | None = None) ->
 
 # --- 1. lookup: title → cast with colours (no transcript needed) ----------------
 
-def lookup_characters(title: str | None) -> list[dict] | None:
+def _cached_cast(cache, work_title: str) -> list[dict] | None:
+    try:
+        return cache.get_cast(work_title)
+    except Exception as exc:
+        _warn("인물표 캐시 읽기", exc)
+        return None
+
+
+def _store_cast(cache, work_title: str, characters: list[dict]) -> None:
+    try:
+        cache.put_cast(work_title, characters)
+    except Exception as exc:
+        _warn("인물표 캐시 저장", exc)
+
+
+def lookup_characters(title: str | None, cache=None) -> list[dict] | None:
     """The cast of the work `title` names, each with a preferred `hue`.
 
     Returns the model's character dicts (see `prompts.CAST_SCHEMA`) with a
     `hue` key added — None when the colour it proposed is too grey. Returns
     None without an API key, without a recognisable work, or on any failure.
+
+    `cache` (`get_cast(work)`, `put_cast(work, characters)`) keeps each work's
+    cast sheet, so a later clip of the same work skips the wiki search and the
+    cast call and gets the same colours.
     """
     if not title or not llm.configured():
         return None
@@ -244,20 +263,25 @@ def lookup_characters(title: str | None) -> list[dict] | None:
             work_title = (work.get("title") or "").strip()
         if not work_title:
             return None
-        print(f"… 작품 검색 중: {work_title!r}", file=sys.stderr, flush=True)
-        documents = retrieve(work_title, hint=title) or prompts.NO_DOCUMENTS
-        cast = llm.ask(
-            prompts.CAST_SYSTEM,
-            prompts.CAST_PROMPT.format(title=work_title, clip=title, documents=documents),
-            prompts.CAST_SCHEMA,
-        )
+        characters = _cached_cast(cache, work_title) if cache else None
+        if characters:
+            print(f"… 인물표 캐시 사용: {work_title!r}", file=sys.stderr, flush=True)
+        else:
+            print(f"… 작품 검색 중: {work_title!r}", file=sys.stderr, flush=True)
+            documents = retrieve(work_title, hint=title) or prompts.NO_DOCUMENTS
+            cast = llm.ask(
+                prompts.CAST_SYSTEM,
+                prompts.CAST_PROMPT.format(title=work_title, clip=title, documents=documents),
+                prompts.CAST_SCHEMA,
+            )
+            characters = [c for c in cast.get("characters") or [] if (c.get("name") or "").strip()]
+            if cache and characters:
+                _store_cast(cache, work_title, characters)
     except Exception as exc:  # network, quota, bad key — anything
         _warn("작품·인물 검색", exc)
         return None
 
-    characters = [c for c in cast.get("characters") or [] if (c.get("name") or "").strip()]
-    for c in characters:
-        c["hue"] = hex_hue(c.get("color"))
+    characters = [{**c, "hue": hex_hue(c.get("color"))} for c in characters]
     print(f"… 인물 {len(characters)}명 확보", file=sys.stderr, flush=True)
     return characters
 
@@ -493,10 +517,12 @@ def run(
     title: str | None = None,
     num_speakers: int | None = None,
     media_path: str | Future | None = None,
+    cast_cache=None,
 ) -> Transcript:
     """`media_path`, the source video when there is one, is what the review
     watches — a Future while it still downloads; without it the review
-    listens to `wav_path`."""
+    listens to `wav_path`. `cast_cache` keeps cast sheets by work
+    (`lookup_characters`)."""
     # With a title (and GEMINI_API_KEY), the work's characters are looked up to
     # colour each speaker, and the review's clip is uploaded. Neither needs a
     # transcript, so both run alongside the remote STT call; the review and
@@ -511,7 +537,7 @@ def run(
     # server, which took up to two minutes (`voice.diarize`).
     by_voice = voice.available()
     with ThreadPoolExecutor(max_workers=4) as pool:
-        lookup = pool.submit(lookup_characters, title)
+        lookup = pool.submit(lookup_characters, title, cast_cache)
         upload = pool.submit(lambda: upload_for_review(review_media(), seconds))
         early: Future | None = None
         labelled: Future | None = None
