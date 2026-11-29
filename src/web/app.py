@@ -122,7 +122,9 @@ def create_app(library: jobs.Library | None = None) -> FastAPI:
             raise HTTPException(400, "알 수 없는 자막 효과입니다.") from None
         transcript = library.transcript(video_id)
         try:
-            content, suffix, media_type = subtitles.export(transcript, kind, effects)
+            content, suffix, media_type = subtitles.export(
+                transcript, kind, effects, library.sounds(video_id) if effects.sounds else [],
+            )
         except KeyError:
             raise HTTPException(404, "알 수 없는 파일 종류입니다.") from None
         headers = {}

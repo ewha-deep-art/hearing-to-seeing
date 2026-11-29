@@ -20,7 +20,7 @@ class MemoryStore:
         self.rows: dict[str, dict] = {}
 
     def _public(self, row):
-        return {k: copy.deepcopy(v) for k, v in row.items() if k not in ("transcript", "search_text")}
+        return {k: copy.deepcopy(v) for k, v in row.items() if k not in ("transcript", "search_text", "sounds")}
 
     def get(self, clip_id):
         row = self.rows.get(clip_id)
@@ -77,6 +77,10 @@ class MemoryStore:
     def get_transcript(self, clip_id):
         row = self.rows.get(clip_id)
         return copy.deepcopy(row["transcript"]) if row else None
+
+    def get_sounds(self, clip_id):
+        sounds = (self.rows.get(clip_id) or {}).get("sounds")
+        return copy.deepcopy((sounds or {}).get("captions", []))
 
     def delete(self, clip_id):
         del self.rows[clip_id]
@@ -539,6 +543,16 @@ def test_subtitle_file_leaves_out_the_effects_turned_off(client, fake_media):
     assert "\\kf" in full and "\\move" in full
     assert "\\kf" not in calm and "\\move" not in calm
     assert client.get(f"/api/videos/{video_id}/files/ass?off=sparkle").status_code == 400
+
+
+def test_subtitle_file_carries_the_sound_captions(client, library, fake_media):
+    fake_media.infos[jobs.youtube_url("sssssssssss")] = _info("sssssssssss")
+    video_id = _post(client, "https://youtu.be/sssssssssss").json()["id"]
+    library.store.update(video_id, sounds={"captions": [{"start": 2.0, "end": 4.5, "text": "[음악]"}]})
+
+    for kind in ("ass", "plain"):
+        assert ",Sound,,0,0,0,,[음악]" in client.get(f"/api/videos/{video_id}/files/{kind}").text
+        assert "[음악]" not in client.get(f"/api/videos/{video_id}/files/{kind}?off=sounds").text
 
 
 def test_subtitle_download_keeps_a_korean_title(client, fake_media):
