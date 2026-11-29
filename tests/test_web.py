@@ -123,7 +123,7 @@ def fake_media(monkeypatch):
     def download(url, dest_dir):
         return touch(f"{dest_dir}/source.mp4")
 
-    def run(wav, ass, language, title=None, media_path=None):
+    def run(wav, ass, language, title=None, media_path=None, cast_cache=None):
         runs.append({"ass": ass, "title": title, "media_path": media_path, "language": language})
         transcript = _transcript()
         transcript.speaker_profiles = {"SPEAKER_00": {"pitch_hz": 120, "gender": "male"}}

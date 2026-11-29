@@ -170,6 +170,7 @@ class Worker:
                 # the source video lets the review see who is speaking.
                 transcript = pipeline.run(
                     path(AUDIO), None, LANGUAGE, title=title, media_path=video,
+                    cast_cache=self.library.store,
                 )
 
         if genre.result() == catalog.ANIMATION:

@@ -47,7 +47,17 @@ class SupabaseStore:
             raise RuntimeError("SUPABASE_URL and SUPABASE_SECRET_KEY must be set.")
         client = create_client(url, key)
         self.table = lambda: client.table("clips")
+        self.works = lambda: client.table("works")
         self.rpc = client.rpc
+
+    # --- `works`: cast sheets by work title (pipeline.lookup_characters) ---
+
+    def get_cast(self, work: str) -> list[dict] | None:
+        rows = self.works().select("characters").eq("title", work).execute().data
+        return rows[0]["characters"] if rows else None
+
+    def put_cast(self, work: str, characters: list[dict]) -> None:
+        self.works().upsert({"title": work, "characters": characters}).execute()
 
     def get(self, clip_id: str) -> dict | None:
         rows = self.table().select(COLUMNS).eq("id", clip_id).execute().data
