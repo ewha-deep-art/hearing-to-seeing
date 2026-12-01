@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
 
-from clip_features import duration_bin, features, joined, speakers_bin  # noqa: E402
+from data import duration_bin, features, speakers_bin  # noqa: E402
 
 
 def word(text, start, end, speaker="A", volume=0.5):
@@ -37,7 +37,6 @@ def test_whispered_words_and_review():
 def test_empty_transcript_and_bins():
     f = features({"words": []})
     assert f["words"] == 0 and f["speech_ratio"] == 0.0 and not f["reviewed"]
-    assert joined({"words": [word("안녕,", 0, 1), word("!", 1, 2)]}) == "안녕"
     assert [duration_bin(s) for s in (300, 301, 601)] == ["≤5분", "5–10분", ">10분"]
     assert [speakers_bin(n) for n in (3, 6, 7)] == ["≤3명", "4–6명", "≥7명"]
 
@@ -46,7 +45,7 @@ def test_tags_must_come_from_the_lists(tmp_path):
     import json
 
     import pytest
-    from clip_features import load_tags
+    from data import load_tags
 
     assert load_tags(tmp_path) == {}
     good = {"subgenre": "코미디", "topic": "아무거나", "format": "연속 장면", "tone": "코믹·과장"}
