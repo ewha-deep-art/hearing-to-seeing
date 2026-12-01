@@ -20,7 +20,7 @@ class MemoryStore:
         self.rows: dict[str, dict] = {}
 
     def _public(self, row):
-        return {k: copy.deepcopy(v) for k, v in row.items() if k not in ("transcript", "search_text", "sounds")}
+        return {k: copy.deepcopy(v) for k, v in row.items() if k not in ("transcript", "transcript_stt", "search_text", "sounds")}
 
     def get(self, clip_id):
         row = self.rows.get(clip_id)
@@ -123,8 +123,9 @@ def fake_media(monkeypatch):
     def download(url, dest_dir):
         return touch(f"{dest_dir}/source.mp4")
 
-    def run(wav, ass, language, title=None, media_path=None, cast_cache=None):
+    def run(wav, ass, language, title=None, media_path=None, on_stt=None, cast_cache=None):
         runs.append({"ass": ass, "title": title, "media_path": media_path, "language": language})
+        on_stt(_transcript())
         transcript = _transcript()
         transcript.speaker_profiles = {"SPEAKER_00": {"pitch_hz": 120, "gender": "male"}}
         return transcript
@@ -245,6 +246,11 @@ def test_worker_stores_the_sound_captions(library, worker, fake_media):
     assert clip["sounds"]["captions"] == SOUNDS["captions"]
     # From their own 32 kHz copy of the audio.
     assert clip["sounds"]["wav"].endswith(convert.SOUND_AUDIO)
+
+
+def test_worker_stores_the_transcript_without_gemini(library, worker, fake_media):
+    clip = library.store.rows[_submit(worker)]
+    assert clip["transcript_stt"] == _transcript().to_dict()
 
 
 def test_clip_is_ready_without_sound_captions(library, worker, fake_media, monkeypatch):

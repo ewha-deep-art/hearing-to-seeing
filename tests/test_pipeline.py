@@ -430,6 +430,29 @@ def test_the_first_pass_is_labelled_by_voice_before_the_review_sees_it(monkeypat
     assert order == [("server diarizes", False), ("voice", {"pass": 1}), ("review", [{"pass": 1}])]
 
 
+def test_the_stt_only_transcript_skips_the_review_and_the_cast(monkeypatch, tmp_path, stt):
+    reviewed = _transcript()
+    for w in reviewed.words:
+        w.speaker = "기택"
+    monkeypatch.setattr(pipeline, "review_transcript", lambda *_: Review(reviewed, {"기택": "기택"}))
+    monkeypatch.setattr(pipeline, "lookup_characters", lambda title, cache=None: [{"name": "기택"}])
+    got = []
+
+    final = pipeline.run("a.wav", None, title="기생충", on_stt=got.append)
+
+    assert {w.speaker for w in final.words} == {"기택"}
+    assert [w.speaker for w in got[0].words] == [w.speaker for w in _transcript().words]
+
+
+def test_without_a_review_the_stt_only_transcript_is_a_copy(monkeypatch, tmp_path, stt):
+    got = []
+
+    final = pipeline.run("a.wav", None, on_stt=got.append)
+
+    assert got[0] is not final
+    assert got[0].speaker_profiles == {} and [w.text for w in got[0].words] == [w.text for w in final.words]
+
+
 def test_voices_name_the_speakers_by_pitch(monkeypatch, tmp_path, stt):
     monkeypatch.setattr(pipeline.pitch, "speaker_pitches",
                         lambda *_: {"SPEAKER_00": 120.0, "SPEAKER_01": 230.0})
