@@ -144,6 +144,7 @@ class Worker:
         title, channel = info.get("title"), info.get("channel")
         path = lambda name: self.path(video_id, name)  # noqa: E731
         timings: dict[str, float] = {}
+        stt: list = []  # the transcript without Gemini, kept for evaluation
 
         # The video only matters to the review, which waits for STT anyway, and
         # the genre (a Gemini call) only to the catalogue: both run alongside,
@@ -169,7 +170,7 @@ class Worker:
                 # (when GEMINI_API_KEY is set) — alongside STT, inside pipeline.run;
                 # the source video lets the review see who is speaking.
                 transcript = pipeline.run(
-                    path(AUDIO), None, LANGUAGE, title=title, media_path=video,
+                    path(AUDIO), None, LANGUAGE, title=title, media_path=video, on_stt=stt.append,
                     cast_cache=self.library.store,
                 )
 
@@ -182,7 +183,8 @@ class Worker:
         with self._timed_step(video_id, "finishing", timings):
             # The ASS files are generated from the transcript when requested.
             data = transcript.to_dict()
-            self.library.update(video_id, transcript=data, genre=genre.result(), sounds=found.result(),
+            self.library.update(video_id, transcript=data, transcript_stt=stt[0].to_dict() if stt else None,
+                                genre=genre.result(), sounds=found.result(),
                                 search_text=catalog.search_text(title, channel, data))
 
         self.library.update(video_id, status=READY, error=None)

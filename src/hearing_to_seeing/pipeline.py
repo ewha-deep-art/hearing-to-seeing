@@ -21,11 +21,13 @@ one of the named characters". Without an API key, or when any model call
 fails, every speaker simply gets an evenly spaced hue.
 """
 
+import copy
 import json
 import math
 import re
 import sys
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from functools import lru_cache
 
@@ -509,6 +511,13 @@ def decode_audio(wav_path: str) -> tuple[int, np.ndarray]:
     return rate, audio_data
 
 
+def _stt_only(results: list[dict], language: str | None, sample_rate: int, audio: np.ndarray) -> Transcript:
+    """The passes merged and labelled as without a review."""
+    transcript = parse_result(copy.deepcopy(results), language)
+    voice.merge_labels(transcript, sample_rate, audio)
+    return transcript
+
+
 def run(
     wav_path: str,
     output_ass: str | None,
@@ -517,12 +526,14 @@ def run(
     title: str | None = None,
     num_speakers: int | None = None,
     media_path: str | Future | None = None,
+    on_stt: Callable[[Transcript], None] | None = None,
     cast_cache=None,
 ) -> Transcript:
     """`media_path`, the source video when there is one, is what the review
     watches — a Future while it still downloads; without it the review
-    listens to `wav_path`. `cast_cache` keeps cast sheets by work
-    (`lookup_characters`)."""
+    listens to `wav_path`. `on_stt` gets the transcript as STT and the voices
+    alone make it — no Gemini call — for evaluation. `cast_cache` keeps cast
+    sheets by work (`lookup_characters`)."""
     # With a title (and GEMINI_API_KEY), the work's characters are looked up to
     # colour each speaker, and the review's clip is uploaded. Neither needs a
     # transcript, so both run alongside the remote STT call; the review and
@@ -575,6 +586,11 @@ def run(
             voice.reassign_utterances(transcript, sample_rate, audio_data)
         else:
             voice.merge_labels(transcript, sample_rate, audio_data)
+        # Without a review this is the STT-only transcript, before the cast respells names.
+        stt_only: Future | Transcript | None = None
+        if on_stt:
+            stt_only = pool.submit(_stt_only, results, language, sample_rate, audio_data) if review \
+                else copy.deepcopy(transcript)
         # The labels are final: the pitches are measured while the speakers are matched.
         pitches = pool.submit(pitch.speaker_pitches, transcript, sample_rate, audio_data)
 
@@ -587,6 +603,8 @@ def run(
             transcript, characters, review.names if review else None
         )
         add_voice_pitches(transcript, pitches.result())
+        if stt_only:
+            on_stt(stt_only.result() if isinstance(stt_only, Future) else stt_only)
 
     # Persist the intermediate schema (schema.py) — the central data contract —
     # right before handing it to the ASS converter, so it can be inspected

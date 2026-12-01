@@ -4,6 +4,7 @@
 #     "jiwer>=3.1",
 #     "numpy>=2.0",
 #     "pyannote.metrics>=3.2",
+#     "pyarrow",
 #     "python-dotenv>=1.0",
 #     "scikit-learn>=1.5",
 #     "scipy>=1.13",
@@ -19,7 +20,8 @@
 For each gold clip: ours (text, speaker, turn) and, where its captions exist,
 YouTube's auto captions (text, turn when marked). Then the mean of ours over
 every clip, ours vs YouTube on the same clips, ours broken down by video
-feature, and pooled CER on whatever KsponSpeech results external.py saved.
+feature, pooled CER on whatever KsponSpeech results external.py saved, and the
+worker's processing time of every exported clip.
 Output: data/output/eval/<date>/{results.json, results.csv, report.md}.
 """
 
@@ -50,8 +52,9 @@ def score_clips(pairs: list[dict]) -> list[dict]:
     for p in pairs:
         gold = data.load_json(p["gold"])
         ours = m.score(gold, data.load_json(p["hyp"]), with_speaker=True)
+        stt = m.score(gold, data.load_json(p["stt"]), with_speaker=True) if p["stt"] else None
         row = {"id": p["id"], "title": p["meta"]["title"], "features": data.clip_features(p, tags),
-               "suspect": ours["text"]["wer"] < m.SUSPECT_WER, "ours": ours, "youtube": None}
+               "suspect": ours["text"]["wer"] < m.SUSPECT_WER, "ours": ours, "stt": stt, "youtube": None}
         yt = external.YT_DIR / f"{p['id']}.json"
         if yt.exists():
             captions = data.load_json(yt)
@@ -59,6 +62,7 @@ def score_clips(pairs: list[dict]) -> list[dict]:
             row["caption_style"] = m.caption_style(captions)
         rows.append(row)
         print(f"  {p['id']}  WER {ours['text']['wer']:.3f}  화자 Acc {ours['speaker']['accuracy']:.3f}"
+              + (f"  STT만 WER {stt['text']['wer']:.3f}  화자 Acc {stt['speaker']['accuracy']:.3f}" if stt else "")
               + (f"  YouTube WER {row['youtube']['text']['wer']:.3f}" if row["youtube"] else ""))
     return rows
 
@@ -84,10 +88,11 @@ def compare_youtube(rows: list[dict]) -> dict:
 def score_kspon() -> list[dict]:
     out = []
     for split in external.SPLITS:
+        raw = external.kspon_raw(split)
         for mode in ("concat", "sentence"):
             recs = external.load_jsonl(external.kspon_path(split, mode))
             if recs:
-                out.append({"split": split, "mode": mode} | m.pooled_cer(list(recs.values())))
+                out.append({"split": split, "mode": mode} | m.pooled_cer(list(recs.values()), raw))
     return out
 
 
@@ -120,16 +125,19 @@ def main():
         "date": args.date.isoformat(),
         "settings": {"ngram": m.NGRAM, "collar": m.COLLAR, "merge_gap": m.MERGE_GAP, "suspect_wer": m.SUSPECT_WER},
         "summary": {"n": len(rows)} | {k: m.mean(m.get(r, p) for r in rows) for k, p in SUMMARY},
+        # The same clips without Gemini, where the worker kept that transcript.
+        "summary_stt": {"n": sum(1 for r in rows if r["stt"])}
+                       | {k: m.mean(m.get(r, "stt" + p[len("ours"):]) for r in rows if r["stt"]) for k, p in SUMMARY},
         "youtube": compare_youtube(rows),
         "by_feature": m.by_feature(rows),
         "kspon": score_kspon(),
+        "timing": m.processing_time(list(data.clips().values()), {p["id"] for p in pairs}),
         "clips": rows,
     }
     out = EVAL_DIR / args.date.isoformat()
     data.write_json(out / "results.json", results)
     write_csv(rows, out / "results.csv")
-    (out / "report.md").write_text(report.render(results), encoding="utf-8")
-    print(f"\nsaved {out}/results.json, results.csv, report.md")
+    print(f"\nsaved {out}/results.json, results.csv, {report.write(results, out).name}")
 
 
 if __name__ == "__main__":

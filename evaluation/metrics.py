@@ -9,6 +9,7 @@ import re
 import statistics
 import warnings
 from collections import Counter
+from datetime import datetime
 
 import jiwer
 from pyannote.core import Annotation, Segment
@@ -18,7 +19,7 @@ from scipy.stats import spearmanr
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 from sklearn.metrics.cluster import contingency_matrix
 
-from data import duration_bin, speakers_bin
+from data import duration_bin
 
 NORMALIZE = jiwer.Compose([jiwer.RemovePunctuation(), jiwer.RemoveMultipleSpaces(), jiwer.Strip()])
 TO_WORDS = jiwer.Compose([NORMALIZE, jiwer.ReduceToListOfListOfWords()])
@@ -241,24 +242,30 @@ def _tercile_key(f: str, lo: float, hi: float):
     return key
 
 
+def _terciles(rows: list[dict], name: str) -> tuple[float, float] | None:
+    """The tercile cuts of feature `name`; None when they would say nothing."""
+    values = sorted(r["features"][name] for r in rows if r["features"][name] is not None)
+    if len(set(values)) < 3:
+        return None
+    lo, hi = values[len(values) // 3], values[2 * len(values) // 3]
+    return None if lo == hi else (lo, hi)  # mostly one value
+
+
 def by_feature(rows: list[dict]) -> dict:
     """Clip rows ({"features": ..., "ours": ...}) → mean metrics per feature
     bin and Spearman ρ of every numeric feature with every metric."""
     f = lambda name: (lambda r: r["features"][name])  # noqa: E731
     groups = [(name, _grouped(rows, lambda r, k=key: r["features"][k] or "–")) for name, key in CATEGORICAL]
-    groups += [("길이", _grouped(rows, lambda r: duration_bin(f("duration")(r)))),
-               ("화자 수 (전체)", _grouped(rows, lambda r: speakers_bin(f("speakers")(r)))),
-               ("화자 수 (주요 인물)", _grouped(rows, lambda r: speakers_bin(f("major_speakers")(r)))),
-               ("영상 리뷰", _grouped(rows, lambda r: "예" if f("reviewed")(r) else "아니오"))]
+    groups.append(("길이", _grouped(rows, lambda r: duration_bin(f("duration")(r)))))
+    # All speakers, cut where the major speakers are, so the two tables line up.
+    major = _terciles(rows, "major_speakers")
+    if major:
+        groups.append(("화자 수 (전체)", _grouped(rows, _tercile_key("speakers", *major))))
     for name in NUMERIC:
-        present = [r for r in rows if r["features"][name] is not None]
-        values = sorted(r["features"][name] for r in present)
-        if name in ("duration", "speakers") or len(set(values)) < 3:
-            continue
-        lo, hi = values[len(values) // 3], values[2 * len(values) // 3]
-        if lo == hi:  # mostly one value: terciles say nothing
-            continue
-        groups.append((name, _grouped(present, _tercile_key(name, lo, hi))))
+        cuts = None if name in ("duration", "speakers") else _terciles(rows, name)
+        if cuts:
+            present = [r for r in rows if r["features"][name] is not None]
+            groups.append((name, _grouped(present, _tercile_key(name, *cuts))))
 
     spearman = {}
     for name in NUMERIC:
@@ -274,18 +281,146 @@ def by_feature(rows: list[dict]) -> dict:
     return {"n": len(rows), "groups": [{"feature": n, "rows": g} for n, g in groups], "spearman": spearman}
 
 
-def pooled_cer(recs: list[dict]) -> dict:
-    """CER pooled over sentences ({ref, hyp, error}): (S + D + I) / N, after
-    dropping errored requests and `[unk]` in the reference."""
+STEPS = ("downloading", "preparing", "transcribing", "finishing")  # the worker's timings, in order
+
+
+def _spread(values: list[float]) -> dict:
+    v = sorted(values)
+    return {"mean": statistics.fmean(v), "median": statistics.median(v), "p90": v[int(0.9 * (len(v) - 1))], "max": v[-1]}
+
+
+def _rtf_fence(rows: list[dict]) -> float:
+    """Tukey's upper fence (Q3 + 1.5 IQR) of total / video length."""
+    v = sorted(r["rtf"] for r in rows)
+    q1, q3 = v[int(0.25 * (len(v) - 1))], v[int(0.75 * (len(v) - 1))]
+    return q3 + 1.5 * (q3 - q1)
+
+
+def _scope(name: str, rows: list[dict]) -> dict:
+    fence = _rtf_fence(rows)
+    kept = [r for r in rows if r["rtf"] <= fence]
+    out = []
+    for label, rs in ((name, rows), (f"{name}, 이상치 제외", kept)):
+        rho, p = spearmanr([r["duration"] for r in rs], [r["total"] for r in rs])
+        tot, rtf = _spread([r["total"] for r in rs]), _spread([r["rtf"] for r in rs])
+        out.append({"scope": label, "n": len(rs), "total_median": tot["median"], "total_mean": tot["mean"],
+                    "rtf_median": rtf["median"], "rtf_mean": rtf["mean"], "rtf_p90": rtf["p90"],
+                    "transcribing_share": sum(r["transcribing"] for r in rs) / sum(r["total"] for r in rs),
+                    "rho": float(rho), "p": float(p)})
+    out[1]["fence"] = fence
+    out[1]["excluded"] = [r["id"] for r in rows if r["rtf"] > fence]
+    return out
+
+
+def processing_time(metas: list[dict], gold_ids: set[str] = frozenset()) -> dict:
+    """Clip meta.json dicts (the worker's per-step `timings`) → seconds per step
+    and in total, total / video length, means by length, genre and month,
+    Spearman ρ of length with total, and the totals over every clip and the
+    gold clips, each with and without the outliers (Tukey's fence on total / length)."""
+    rows = []
+    for meta in metas:
+        t = meta.get("timings") or {}
+        if not t or not meta.get("duration"):
+            continue
+        total = sum(t.get(s, 0.0) for s in STEPS)
+        rows.append({"id": meta["id"], "title": meta["title"], "genre": meta.get("genre"), "gold": meta["id"] in gold_ids,
+                     "month": datetime.fromtimestamp(meta["created_at"]).strftime("%Y-%m") if meta.get("created_at") else None,
+                     "duration": meta["duration"], **{s: t.get(s, 0.0) for s in STEPS},
+                     "total": total, "rtf": total / meta["duration"]})
+    if not rows:
+        return {"n": 0}
+
+    def grouped(key) -> list[dict]:
+        groups: dict[str, list[dict]] = {}
+        for r in rows:
+            groups.setdefault(key(r) or "–", []).append(r)
+        return [{"group": g, "n": len(rs), "duration": mean(r["duration"] for r in rs),
+                 "total": mean(r["total"] for r in rs), "rtf": mean(r["rtf"] for r in rs)}
+                for g, rs in sorted(groups.items())]
+
+    rho, p = spearmanr([r["duration"] for r in rows], [r["total"] for r in rows])
+    return {"n": len(rows),
+            "steps": {s: _spread([r[s] for r in rows]) for s in (*STEPS, "total", "duration", "rtf")},
+            "groups": [{"feature": "길이", "rows": grouped(lambda r: duration_bin(r["duration"]))},
+                       {"feature": "장르", "rows": grouped(lambda r: r["genre"])},
+                       {"feature": "변환 월", "rows": grouped(lambda r: r["month"])}],
+            "spearman": {"rho": float(rho), "p": float(p)},
+            "scopes": _scope("전체", rows) + (_scope("gold", [r for r in rows if r["gold"]]) if gold_ids else []),
+            "clips": rows}
+
+
+KSPON_DUAL = re.compile(r"\(([^)]*)\)/\(([^)]*)\)")  # (spelling)/(pronunciation)
+KSPON_NOISE = re.compile(r"[A-Z]/[.,?!]*")  # b/ breath, o/ overlap, l/ laugh, n/ noise, u/ unclear (upper-cased)
+KSPON_STUCK_NOISE = re.compile(r"([.,?!])[A-Z]/$")  # "들어서.b/"
+KSPON_FILLER = re.compile(r"(.+?)/([.,?!]*)")  # 어/, 그/ …: an interjection
+
+
+def kspon_ref(raw: str) -> list[tuple[str, bool]]:
+    """KsponSpeech `raw_transcription` → normalized reference tokens, each with
+    whether it is a tagged interjection. Spelling over pronunciation, as in
+    `orthographic_transcription`; noise tags and the + / * markers go."""
+    tokens = []
+    for t in KSPON_DUAL.sub(r"\1", raw).upper().split():  # orthographic_transcription capitalizes English
+        t = KSPON_STUCK_NOISE.sub(r"\1", t)
+        if KSPON_NOISE.fullmatch(t):
+            continue
+        filler = KSPON_FILLER.fullmatch(t)
+        word = filler[1] + filler[2] if filler else t
+        tokens += [(piece, bool(filler)) for piece in NORMALIZE(word.replace("+", "").replace("*", "")).split()]
+    return tokens
+
+
+def drop_fillers(raw: str, hyp: str) -> tuple[str, str]:
+    """Reference and hypothesis without the interjections: the tagged ones in
+    the reference, and the hypothesis words aligned (hit or substitution) to
+    them, so an interjection we did transcribe does not become an insertion."""
+    ref = kspon_ref(raw)
+    hyp_words = NORMALIZE(hyp).split()
+    dropped = set()
+    if hyp_words and any(f for _, f in ref):
+        out = jiwer.process_words(" ".join(t for t, _ in ref), " ".join(hyp_words))
+        for c in out.alignments[0]:
+            if c.type in ("equal", "substitute"):
+                dropped |= {c.hyp_start_idx + k for k in range(c.ref_end_idx - c.ref_start_idx)
+                            if ref[c.ref_start_idx + k][1]}
+    return (" ".join(t for t, f in ref if not f),
+            " ".join(w for i, w in enumerate(hyp_words) if i not in dropped))
+
+
+def _char_errors(refs: list[str], hyps: list[str], transform) -> tuple[jiwer.CharacterOutput | None, int]:
+    """jiwer's character alignment of the pairs with a reference, and the
+    characters of hypotheses whose reference is empty (all insertions)."""
+    pairs = [(r, h if h.strip() else " ") for r, h in zip(refs, hyps) if NORMALIZE(r)]
+    extra = sum(len(transform(h)[0]) for r, h in zip(refs, hyps) if not NORMALIZE(r) and NORMALIZE(h))
+    if not pairs:
+        return None, extra
+    out = jiwer.process_characters([r for r, _ in pairs], [h for _, h in pairs],
+                                   reference_transform=transform, hypothesis_transform=transform)
+    return out, extra
+
+
+def _cer(out: jiwer.CharacterOutput, extra: int) -> float:
+    return (out.substitutions + out.deletions + out.insertions + extra) / (out.hits + out.substitutions + out.deletions)
+
+
+def pooled_cer(recs: list[dict], raw: dict[str, str] | None = None) -> dict:
+    """CER pooled over sentences ({id, ref, hyp, error}): (S + D + I) / N, after
+    dropping errored requests and `[unk]` in the reference. With `raw` (id →
+    raw_transcription), also `cer_no_filler`: the same without interjections
+    (drop_fillers)."""
     ok = [r for r in recs if not r.get("error")]
     refs = [UNK.sub("", r["ref"]) for r in ok]
-    # jiwer cannot score an empty hypothesis string on its own; a space normalizes to nothing.
-    hyps = [r["hyp"] if r["hyp"].strip() else " " for r in ok]
-    chars = jiwer.process_characters(refs, hyps, reference_transform=TO_CHARS, hypothesis_transform=TO_CHARS)
-    return {
+    hyps = [r["hyp"] for r in ok]
+    chars, extra = _char_errors(refs, hyps, TO_CHARS)
+    nospace, extra_nospace = _char_errors(refs, hyps, TO_CHARS_NOSPACE)
+    result = {
         "sentences": len(recs), "errors": len(recs) - len(ok), "empty_hyp": sum(not r["hyp"].strip() for r in ok),
-        "cer": round(chars.cer, 4),
-        "cer_nospace": round(jiwer.cer(refs, hyps, reference_transform=TO_CHARS_NOSPACE,
-                                       hypothesis_transform=TO_CHARS_NOSPACE), 4),
-        "S": chars.substitutions, "D": chars.deletions, "I": chars.insertions,
+        "cer": round(_cer(chars, extra), 4), "cer_nospace": round(_cer(nospace, extra_nospace), 4),
+        "S": chars.substitutions, "D": chars.deletions, "I": chars.insertions + extra,
     }
+    if raw:
+        pairs = [drop_fillers(raw[r["id"]], r["hyp"]) for r in ok]
+        clean, extra_clean = _char_errors([r for r, _ in pairs], [h for _, h in pairs], TO_CHARS)
+        result |= {"cer_no_filler": round(_cer(clean, extra_clean), 4),
+                   "filler_words": sum(f for r in ok for _, f in kspon_ref(raw[r["id"]]))}
+    return result

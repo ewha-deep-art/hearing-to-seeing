@@ -86,6 +86,10 @@ def export(clips_dir: Path = CLIPS_DIR) -> int:
             "status": "ready", "source_url": f"https://www.youtube.com/watch?v={row['youtube_id']}"}
         write_json(clips_dir / row["id"] / "transcript.json", transcript)
         write_json(clips_dir / row["id"] / "meta.json", meta)
+        # The same run without Gemini (`pipeline.run`'s on_stt), where the worker kept it.
+        stt = store.table().select("transcript_stt").eq("id", row["id"]).execute().data[0]["transcript_stt"]
+        if stt:
+            write_json(clips_dir / row["id"] / "transcript_stt.json", stt)
         n += 1
     return n
 
@@ -97,15 +101,17 @@ def clips(clips_dir: Path = CLIPS_DIR) -> dict[str, dict]:
 
 
 def pairs(gold_dir: Path = GOLD_DIR, clips_dir: Path = CLIPS_DIR) -> list[dict]:
-    """{id, meta, gold, hyp} for every gold file whose clip is exported."""
+    """{id, meta, gold, hyp, stt} for every gold file whose clip is exported;
+    `stt` (the transcript without Gemini) is None where the clip has none."""
     metas = clips(clips_dir)
     out = []
     for gold in sorted(gold_dir.glob("*.json")):
         if gold.stem not in metas:
             print(f"  skip  {gold.name}  (no clip {gold.stem} in {clips_dir})")
             continue
+        stt = clips_dir / gold.stem / "transcript_stt.json"
         out.append({"id": gold.stem, "meta": metas[gold.stem], "gold": gold,
-                    "hyp": clips_dir / gold.stem / "transcript.json"})
+                    "hyp": clips_dir / gold.stem / "transcript.json", "stt": stt if stt.is_file() else None})
     return out
 
 
