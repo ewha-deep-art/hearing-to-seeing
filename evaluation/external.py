@@ -178,6 +178,18 @@ def sentences(split: str) -> list[dict]:
     return rows
 
 
+def kspon_raw(split: str) -> dict[str, str]:
+    """id → `raw_transcription` (with the interjection and noise tags), from the
+    parquet sentences() downloaded; {} without it."""
+    path = KSPON_DATA / "data" / f"{split}-00000-of-00001.parquet"
+    if not path.exists():
+        return {}
+    import pyarrow.parquet as pq
+
+    rows = pq.read_table(path, columns=["audio", "raw_transcription"]).to_pylist()
+    return {Path(r["audio"]["path"]).stem: r["raw_transcription"] for r in rows}
+
+
 def transcribe(wav: Path) -> tuple[list, str | None]:
     """The merged words, or [] and the error."""
     from hearing_to_seeing import stt
