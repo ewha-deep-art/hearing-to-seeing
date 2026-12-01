@@ -1,0 +1,2252 @@
+{
+  "clip": {
+    "id": "eb80e86b4cb1",
+    "youtube_id": "vL52-QToxWI",
+    "title": "리정혁이 북한 형사로 남한에 내려오다? 영화 공조 1부 | 뭅뭅픽"
+  },
+  "language": "ko",
+  "speaker_profiles": {
+    "SPEAKER_00": {
+      "name": null,
+      "color": "#C99DC9",
+      "gender": null,
+      "reason": null,
+      "pitch_hz": null,
+      "confidence": 0
+    },
+    "SPEAKER_01": {
+      "name": null,
+      "color": "#91B8AC",
+      "gender": "female",
+      "reason": null,
+      "pitch_hz": 193,
+      "confidence": 0
+    },
+    "SPEAKER_02": {
+      "name": "원형술",
+      "color": "#7EC622",
+      "gender": "male",
+      "reason": "림철령과 남쪽 형사(강진태)의 동태를 보고하는 위조지폐 중간책 대사 내용과 일치합니다. / 색(symbolic): 비열하고 불안정한 중간책 인물의 특성을 상징함",
+      "pitch_hz": 106,
+      "confidence": 0.85
+    },
+    "SPEAKER_03": {
+      "name": "강진태",
+      "color": "#FB8E20",
+      "gender": null,
+      "reason": "형사 경력 20년, 남북 최초 공조수사 진행 및 림철령에게 파트너로서 차기성을 같이 잡자고 말하는 남한 형사입니다. / 색(symbolic): 친근하고 따뜻하며 유쾌한 소시민 형사의 성격을 표현함",
+      "pitch_hz": 168,
+      "confidence": 0.95
+    },
+    "SPEAKER_04": {
+      "name": null,
+      "color": "#B7AE8B",
+      "gender": null,
+      "reason": null,
+      "pitch_hz": null,
+      "confidence": 0
+    },
+    "SPEAKER_05": {
+      "name": null,
+      "color": "#B0A8C9",
+      "gender": "male",
+      "reason": null,
+      "pitch_hz": 98,
+      "confidence": 0
+    },
+    "SPEAKER_06": {
+      "name": null,
+      "color": "#CBA0AF",
+      "gender": "male",
+      "reason": null,
+      "pitch_hz": 74,
+      "confidence": 0
+    },
+    "SPEAKER_07": {
+      "name": null,
+      "color": "#90B6B6",
+      "gender": "male",
+      "reason": null,
+      "pitch_hz": 103,
+      "confidence": 0
+    },
+    "SPEAKER_08": {
+      "name": null,
+      "color": "#91BA9C",
+      "gender": "male",
+      "reason": null,
+      "pitch_hz": 74,
+      "confidence": 0
+    },
+    "SPEAKER_09": {
+      "name": "차기성",
+      "color": "#FB877C",
+      "gender": "male",
+      "reason": "림철령을 위협하며 '차기성이의 자비심이란 거 잊지 말라'고 스스로를 칭하며 말하는 북한 범죄 조직의 수장입니다. / 색(symbolic): 위험하고 잔혹한 위협을 가하는 메인 악역의 이미지를 나타냄",
+      "pitch_hz": 98,
+      "confidence": 0.9
+    },
+    "SPEAKER_10": {
+      "name": "표반장",
+      "color": "#26C1E3",
+      "gender": "male",
+      "reason": "강진태의 상사로서 이번 사건 잘 마무리하면 팀 전체가 별 달고 연봉 오를 것이라며 지시하는 남한 경찰 반장입니다. / 색(symbolic): 남한 경찰 조직의 현실적인 지휘관 이미지를 상징함",
+      "pitch_hz": 124,
+      "confidence": 0.9
+    },
+    "SPEAKER_11": {
+      "name": "림철령",
+      "color": "#89ACFB",
+      "gender": null,
+      "reason": "차기성의 행방을 추궁하며 심문하는 북한 형사 대사입니다. / 색(symbolic): 냉철하고 절제된 북한 특수공작원 형사의 이미지를 상징함",
+      "pitch_hz": 160,
+      "confidence": 0.85
+    },
+    "SPEAKER_12": {
+      "name": "림철령",
+      "color": "#54B7FB",
+      "gender": "male",
+      "reason": "차기성을 추적하고 복수하려 하며, 남측 공조수칙을 지키고 '네 목줄은 내가 반드시 끊어 놓겠다'고 다짐하는 북한 형사입니다. / 색(symbolic): 냉철하고 절제된 북한 특수공작원 형사의 이미지를 상징함",
+      "pitch_hz": 99,
+      "confidence": 0.95
+    },
+    "SPEAKER_13": {
+      "name": null,
+      "color": "#C0AA8B",
+      "gender": "female",
+      "reason": null,
+      "pitch_hz": 262,
+      "confidence": 0
+    }
+  },
+  "words": [
+    {
+      "end": 0.667,
+      "text": "지금",
+      "start": 0.267,
+      "volume": 0.3517,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 1.329,
+      "text": "죽이디",
+      "start": 0.77,
+      "volume": 0.262,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 2.367,
+      "text": "않으믄",
+      "start": 1.367,
+      "volume": 0.1588,
+      "speaker": "SPEAKER_06"
+    },
+    {
+      "end": 3.968,
+      "text": "내",
+      "start": 3.748,
+      "volume": 0.1141,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 4.248,
+      "text": "뼈가",
+      "start": 4.008,
+      "volume": 0.2711,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 4.768,
+      "text": "가루돼도",
+      "start": 4.308,
+      "volume": 0.0963,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 5.369,
+      "text": "차기성을",
+      "start": 4.848,
+      "volume": 0.2225,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 5.869,
+      "text": "죽이려",
+      "start": 5.429,
+      "volume": 0.1738,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 6.509,
+      "text": "남조선에",
+      "start": 5.909,
+      "volume": 0.2085,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 8.069,
+      "text": "갑니다.",
+      "start": 6.569,
+      "volume": 0.0961,
+      "speaker": "SPEAKER_08"
+    },
+    {
+      "end": 19.573,
+      "text": "조장",
+      "start": 19.333,
+      "volume": 0.6561,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 19.893,
+      "text": "동지,",
+      "start": 19.593,
+      "volume": 0.5507,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 20.053,
+      "text": "꼬리",
+      "start": 19.953,
+      "volume": 0.5531,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 20.653,
+      "text": "잡으시오.",
+      "start": 20.073,
+      "volume": 0.4353,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 21.374,
+      "text": "역외",
+      "start": 21.193,
+      "volume": 0.6106,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 21.614,
+      "text": "1호",
+      "start": 21.534,
+      "volume": 0.5127,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 21.954,
+      "text": "공장입니다.",
+      "start": 21.654,
+      "volume": 0.4354,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 23.434,
+      "text": "수고했다.",
+      "start": 22.034,
+      "volume": 0.4594,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "end": 24.274,
+      "text": "지원",
+      "start": 23.434,
+      "volume": 0.3573,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "end": 24.935,
+      "text": "기다려라.",
+      "start": 24.435,
+      "volume": 0.5953,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "end": 25.335,
+      "text": "내가",
+      "start": 25.235,
+      "volume": 0.55,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "end": 26.015,
+      "text": "간다.",
+      "start": 25.335,
+      "volume": 0.234,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "end": 27.574,
+      "text": "하릴",
+      "start": 27.294,
+      "volume": 0.6946,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 27.778,
+      "text": "후에",
+      "start": 27.618,
+      "volume": 0.5855,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 28.138,
+      "text": "맡으라.",
+      "start": 27.818,
+      "volume": 0.428,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 29.339,
+      "text": "나머지",
+      "start": 29.119,
+      "volume": 0.5872,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 29.619,
+      "text": "공격.",
+      "start": 29.379,
+      "volume": 0.5425,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 30.66,
+      "text": "철령",
+      "start": 30.46,
+      "volume": 0.6743,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 30.98,
+      "text": "동지.",
+      "start": 30.68,
+      "volume": 0.6247,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 32.641,
+      "text": "지원",
+      "start": 32.421,
+      "volume": 0.652,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 33.201,
+      "text": "기다립시다.",
+      "start": 32.681,
+      "volume": 0.4211,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 35.549,
+      "text": "밤",
+      "start": 35.419,
+      "volume": 0.5159,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 35.689,
+      "text": "샐",
+      "start": 35.57,
+      "volume": 0.5725,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 35.783,
+      "text": "일",
+      "start": 35.723,
+      "volume": 0.5404,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 36.103,
+      "text": "있어?",
+      "start": 35.803,
+      "volume": 0.4098,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 40.405,
+      "text": "내",
+      "start": 40.325,
+      "volume": 0.3265,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 40.926,
+      "text": "대기하라고",
+      "start": 40.425,
+      "volume": 0.632,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 41.386,
+      "text": "했지?",
+      "start": 40.986,
+      "volume": 0.3468,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 43.107,
+      "text": "이게",
+      "start": 43.027,
+      "volume": 0.3147,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 43.267,
+      "text": "지금",
+      "start": 43.147,
+      "volume": 0.4083,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 43.585,
+      "text": "말이야",
+      "start": 43.294,
+      "volume": 0.6098,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 44.727,
+      "text": "응?",
+      "start": 43.585,
+      "volume": 0.1853,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 47.469,
+      "text": "같은",
+      "start": 47.309,
+      "volume": 0.1799,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 48.03,
+      "text": "동지들끼리",
+      "start": 47.529,
+      "volume": 0.2506,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 48.39,
+      "text": "이렇게",
+      "start": 48.21,
+      "volume": 0.263,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 48.57,
+      "text": "피",
+      "start": 48.47,
+      "volume": 0.1947,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 48.89,
+      "text": "흘리고",
+      "start": 48.61,
+      "volume": 0.4462,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 49.13,
+      "text": "이래서",
+      "start": 48.91,
+      "volume": 0.4516,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 49.531,
+      "text": "되겠니?",
+      "start": 49.19,
+      "volume": 0.5945,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 72.706,
+      "text": "야,",
+      "start": 72.526,
+      "volume": 0.8394,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 73.148,
+      "text": "림철령이",
+      "start": 72.727,
+      "volume": 0.8252,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 73.346,
+      "text": "운이",
+      "start": 73.206,
+      "volume": 0.9202,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 73.747,
+      "text": "좋다?",
+      "start": 73.366,
+      "volume": 0.5169,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 75.187,
+      "text": "응?",
+      "start": 74.927,
+      "volume": 0.7534,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 81.27,
+      "text": "야,",
+      "start": 80.27,
+      "volume": 0.0867,
+      "speaker": "SPEAKER_06"
+    },
+    {
+      "end": 82.911,
+      "text": "철령아.",
+      "start": 81.411,
+      "volume": 0.0755,
+      "speaker": "SPEAKER_06"
+    },
+    {
+      "end": 83.632,
+      "text": "내",
+      "start": 83.552,
+      "volume": 0.2598,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 83.912,
+      "text": "오늘",
+      "start": 83.672,
+      "volume": 0.3297,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 84.252,
+      "text": "너를",
+      "start": 83.992,
+      "volume": 0.3153,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 84.812,
+      "text": "살려주는",
+      "start": 84.412,
+      "volume": 0.3622,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 85.172,
+      "text": "거야.",
+      "start": 84.892,
+      "volume": 0.2437,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 87.914,
+      "text": "내",
+      "start": 87.794,
+      "volume": 0.3516,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 88.134,
+      "text": "이",
+      "start": 87.994,
+      "volume": 0.4356,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 88.654,
+      "text": "위대한",
+      "start": 88.274,
+      "volume": 0.5333,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 89.155,
+      "text": "수령이",
+      "start": 88.694,
+      "volume": 0.369,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 89.695,
+      "text": "아니고",
+      "start": 89.195,
+      "volume": 0.2167,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 91.425,
+      "text": "차기성이의",
+      "start": 90.905,
+      "volume": 0.2816,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 92.05,
+      "text": "자비심이란",
+      "start": 91.471,
+      "volume": 0.2114,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 92.13,
+      "text": "거",
+      "start": 92.111,
+      "volume": 0.2125,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 92.416,
+      "text": "잊지",
+      "start": 92.196,
+      "volume": 0.0942,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 92.676,
+      "text": "말라.",
+      "start": 92.476,
+      "volume": 0.0045,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 96.918,
+      "text": "내래.",
+      "start": 96.578,
+      "volume": 0.1844,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 98.599,
+      "text": "널",
+      "start": 98.479,
+      "volume": 0.2051,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 99.1,
+      "text": "선절단에",
+      "start": 98.639,
+      "volume": 0.3112,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 99.56,
+      "text": "포함시키갔어.",
+      "start": 99.14,
+      "volume": 0.318,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 104.508,
+      "text": "가서",
+      "start": 103.508,
+      "volume": 0.102,
+      "speaker": "SPEAKER_06"
+    },
+    {
+      "end": 105.85,
+      "text": "차기성이",
+      "start": 105.189,
+      "volume": 0.2757,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 106.37,
+      "text": "잡아오라오.",
+      "start": 105.91,
+      "volume": 0.5025,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 110.954,
+      "text": "그동안",
+      "start": 110.574,
+      "volume": 0.258,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 111.915,
+      "text": "묵묵부답이었던",
+      "start": 110.994,
+      "volume": 0.165,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 112.576,
+      "text": "북한이",
+      "start": 112.055,
+      "volume": 0.0914,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 113.236,
+      "text": "장관급",
+      "start": 112.656,
+      "volume": 0.1038,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 113.656,
+      "text": "회담을",
+      "start": 113.276,
+      "volume": 0.1499,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 114.237,
+      "text": "본격적으로",
+      "start": 113.877,
+      "volume": 0.1307,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 114.937,
+      "text": "개의해온",
+      "start": 114.557,
+      "volume": 0.1075,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 115.258,
+      "text": "배경에",
+      "start": 115.018,
+      "volume": 0.0913,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 115.558,
+      "text": "대해서.",
+      "start": 115.398,
+      "volume": 0.0895,
+      "speaker": "SPEAKER_13"
+    },
+    {
+      "end": 118.901,
+      "text": "이번",
+      "start": 118.621,
+      "volume": 0.2662,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 119.301,
+      "text": "사건",
+      "start": 118.941,
+      "volume": 0.2056,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 119.621,
+      "text": "맡는",
+      "start": 119.321,
+      "volume": 0.2184,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 120.082,
+      "text": "순간",
+      "start": 119.681,
+      "volume": 0.2223,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 120.902,
+      "text": "바로",
+      "start": 120.642,
+      "volume": 0.3113,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 121.423,
+      "text": "복직은",
+      "start": 121.083,
+      "volume": 0.2343,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 122.023,
+      "text": "물론이고",
+      "start": 121.463,
+      "volume": 0.2279,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 123.084,
+      "text": "잘만",
+      "start": 122.684,
+      "volume": 0.3507,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 123.745,
+      "text": "마무리하면",
+      "start": 123.144,
+      "volume": 0.2815,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 124.205,
+      "text": "너뿐만",
+      "start": 123.785,
+      "volume": 0.3567,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 124.465,
+      "text": "아니라",
+      "start": 124.245,
+      "volume": 0.3249,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 124.565,
+      "text": "우리",
+      "start": 124.485,
+      "volume": 0.2642,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 124.746,
+      "text": "팀",
+      "start": 124.625,
+      "volume": 0.4513,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 124.886,
+      "text": "다",
+      "start": 124.786,
+      "volume": 0.4134,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 125.486,
+      "text": "별 단다.",
+      "start": 124.926,
+      "volume": 0.3054,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 126.259,
+      "text": "일계급",
+      "start": 125.899,
+      "volume": 0.4119,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "end": 126.547,
+      "text": "특진",
+      "start": 126.307,
+      "volume": 0.2872,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "end": 127.608,
+      "text": "네",
+      "start": 127.488,
+      "volume": 0.3483,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 128.188,
+      "text": "연봉도",
+      "start": 127.648,
+      "volume": 0.5226,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 128.429,
+      "text": "오를",
+      "start": 128.248,
+      "volume": 0.1408,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 128.529,
+      "text": "거",
+      "start": 128.489,
+      "volume": 0.5943,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 129.31,
+      "text": "아니야.",
+      "start": 128.549,
+      "volume": 0.2103,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 131.29,
+      "text": "남쪽에서",
+      "start": 130.39,
+      "volume": 0.2755,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 132.351,
+      "text": "독사",
+      "start": 131.971,
+      "volume": 0.2668,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 132.531,
+      "text": "같은",
+      "start": 132.371,
+      "volume": 0.2256,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 132.751,
+      "text": "놈을",
+      "start": 132.571,
+      "volume": 0.4498,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 133.051,
+      "text": "붙일",
+      "start": 132.791,
+      "volume": 0.1354,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 133.292,
+      "text": "거야.",
+      "start": 133.111,
+      "volume": 0.0593,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 134.832,
+      "text": "어떤",
+      "start": 134.532,
+      "volume": 0.1777,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 135.353,
+      "text": "경우라도",
+      "start": 134.892,
+      "volume": 0.4058,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 136.182,
+      "text": "동판에",
+      "start": 135.782,
+      "volume": 0.2504,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 136.373,
+      "text": "관한",
+      "start": 136.193,
+      "volume": 0.4197,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 136.793,
+      "text": "정보가",
+      "start": 136.413,
+      "volume": 0.2879,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 137.314,
+      "text": "누설돼서는",
+      "start": 136.813,
+      "volume": 0.3227,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 137.454,
+      "text": "안",
+      "start": 137.334,
+      "volume": 0.4106,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 137.594,
+      "text": "돼.",
+      "start": 137.514,
+      "volume": 0.0794,
+      "speaker": "SPEAKER_07"
+    },
+    {
+      "end": 138.374,
+      "text": "북한",
+      "start": 138.114,
+      "volume": 0.4247,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 138.775,
+      "text": "형사의",
+      "start": 138.394,
+      "volume": 0.588,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 139.315,
+      "text": "타겟이",
+      "start": 138.835,
+      "volume": 0.3753,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 140.075,
+      "text": "차기성이라는",
+      "start": 139.355,
+      "volume": 0.4534,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 140.936,
+      "text": "친구인데",
+      "start": 140.115,
+      "volume": 0.2822,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 141.496,
+      "text": "솔직히",
+      "start": 141.136,
+      "volume": 0.1626,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 141.916,
+      "text": "살인범",
+      "start": 141.536,
+      "volume": 0.2625,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 142.056,
+      "text": "한",
+      "start": 141.936,
+      "volume": 0.3895,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 142.156,
+      "text": "명",
+      "start": 142.076,
+      "volume": 0.4287,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 142.316,
+      "text": "잡자고.",
+      "start": 142.196,
+      "volume": 0.2877,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 143.077,
+      "text": "남북",
+      "start": 142.537,
+      "volume": 0.1805,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 143.677,
+      "text": "장관급",
+      "start": 143.117,
+      "volume": 0.3565,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 144.097,
+      "text": "회담과",
+      "start": 143.697,
+      "volume": 0.3454,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 144.358,
+      "text": "전혀",
+      "start": 144.127,
+      "volume": 0.2491,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 144.688,
+      "text": "해서",
+      "start": 144.428,
+      "volume": 0.1847,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 145.258,
+      "text": "남북",
+      "start": 145.038,
+      "volume": 0.2662,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 145.928,
+      "text": "공조수사를",
+      "start": 145.318,
+      "volume": 0.299,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 146.339,
+      "text": "요청했을",
+      "start": 145.958,
+      "volume": 0.2862,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 146.699,
+      "text": "리가",
+      "start": 146.559,
+      "volume": 0.2901,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 147.179,
+      "text": "없다는",
+      "start": 146.799,
+      "volume": 0.3352,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 147.499,
+      "text": "것이",
+      "start": 147.219,
+      "volume": 0.3475,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 148,
+      "text": "국정원의",
+      "start": 147.579,
+      "volume": 0.2528,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 150.081,
+      "text": "판단이에요.",
+      "start": 148.06,
+      "volume": 0.163,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 150.301,
+      "text": "제가",
+      "start": 150.101,
+      "volume": 0.492,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 150.641,
+      "text": "형사",
+      "start": 150.341,
+      "volume": 0.791,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 150.941,
+      "text": "경력",
+      "start": 150.681,
+      "volume": 0.8281,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 151.742,
+      "text": "20년째입니다.",
+      "start": 151.161,
+      "volume": 0.6528,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 152.202,
+      "text": "대충",
+      "start": 151.982,
+      "volume": 0.4197,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 152.422,
+      "text": "무슨",
+      "start": 152.222,
+      "volume": 0.5166,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 153.082,
+      "text": "말씀하시는지",
+      "start": 152.462,
+      "volume": 0.4936,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 153.362,
+      "text": "감이",
+      "start": 153.122,
+      "volume": 0.6536,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 153.623,
+      "text": "오네요.",
+      "start": 153.402,
+      "volume": 0.6108,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 156.178,
+      "text": "막강한",
+      "start": 155.618,
+      "volume": 0.4557,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 156.598,
+      "text": "책임감",
+      "start": 156.218,
+      "volume": 0.7143,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 156.859,
+      "text": "때문에",
+      "start": 156.638,
+      "volume": 0.7221,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 157.079,
+      "text": "나름",
+      "start": 156.899,
+      "volume": 0.7327,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 157.479,
+      "text": "어깨가",
+      "start": 157.119,
+      "volume": 0.6056,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 157.759,
+      "text": "제가",
+      "start": 157.519,
+      "volume": 0.4771,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 158.339,
+      "text": "무겁지만",
+      "start": 157.779,
+      "volume": 0.4522,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 158.983,
+      "text": "그러면",
+      "start": 158.762,
+      "volume": 0.3534,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 159.4,
+      "text": "형사의",
+      "start": 159.019,
+      "volume": 0.5755,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 159.68,
+      "text": "명예를",
+      "start": 159.44,
+      "volume": 0.4688,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 160.16,
+      "text": "걸고",
+      "start": 159.72,
+      "volume": 0.3157,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 160.84,
+      "text": "남북",
+      "start": 160.64,
+      "volume": 0.2443,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 161.16,
+      "text": "최초",
+      "start": 160.88,
+      "volume": 0.5069,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 161.681,
+      "text": "공조수사",
+      "start": 161.22,
+      "volume": 0.3894,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 162.261,
+      "text": "깔끔하게",
+      "start": 161.901,
+      "volume": 0.6058,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 162.681,
+      "text": "정리하도록",
+      "start": 162.281,
+      "volume": 0.4522,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 163.101,
+      "text": "하겠습니다.",
+      "start": 162.701,
+      "volume": 0.313,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 163.526,
+      "text": "걱정하지",
+      "start": 163.165,
+      "volume": 0.3949,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 163.886,
+      "text": "마십시오.",
+      "start": 163.526,
+      "volume": 0.3949,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 164.042,
+      "text": "아니요.",
+      "start": 163.942,
+      "volume": 0.5312,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 166.983,
+      "text": "차기성",
+      "start": 166.543,
+      "volume": 0.4909,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 167.583,
+      "text": "추적하고",
+      "start": 167.043,
+      "volume": 0.3838,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 168.043,
+      "text": "체포하는",
+      "start": 167.603,
+      "volume": 0.4704,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 168.163,
+      "text": "건",
+      "start": 168.083,
+      "volume": 0.3531,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 168.543,
+      "text": "저희가",
+      "start": 168.303,
+      "volume": 0.2929,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 168.684,
+      "text": "할",
+      "start": 168.583,
+      "volume": 0.2258,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 169.024,
+      "text": "거예요.",
+      "start": 168.744,
+      "volume": 0.1352,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 170.484,
+      "text": "강",
+      "start": 170.404,
+      "volume": 0.218,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 171.105,
+      "text": "형사님은",
+      "start": 170.544,
+      "volume": 0.322,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 171.945,
+      "text": "최대한",
+      "start": 171.665,
+      "volume": 0.4328,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 172.205,
+      "text": "북한",
+      "start": 171.985,
+      "volume": 0.2674,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 172.685,
+      "text": "형사한테",
+      "start": 172.245,
+      "volume": 0.3291,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 173.125,
+      "text": "협조하는",
+      "start": 172.705,
+      "volume": 0.3554,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 173.245,
+      "text": "척",
+      "start": 173.165,
+      "volume": 0.1352,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 173.906,
+      "text": "하시면서",
+      "start": 173.285,
+      "volume": 0.282,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 174.646,
+      "text": "적당히",
+      "start": 174.086,
+      "volume": 0.2624,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 175.586,
+      "text": "딴",
+      "start": 175.446,
+      "volume": 0.4104,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 175.747,
+      "text": "데로",
+      "start": 175.606,
+      "volume": 0.419,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 176.167,
+      "text": "돌리시면",
+      "start": 175.787,
+      "volume": 0.3543,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 176.827,
+      "text": "됩니다.",
+      "start": 176.767,
+      "volume": 0.0135,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "end": 182.228,
+      "text": "박명호.",
+      "start": 180.728,
+      "volume": 0.5549,
+      "speaker": "SPEAKER_11"
+    },
+    {
+      "end": 184.69,
+      "text": "차기성이",
+      "start": 184.25,
+      "volume": 0.339,
+      "speaker": "SPEAKER_11"
+    },
+    {
+      "end": 184.91,
+      "text": "어디",
+      "start": 184.73,
+      "volume": 0.153,
+      "speaker": "SPEAKER_11"
+    },
+    {
+      "end": 185.95,
+      "text": "있어.",
+      "start": 184.95,
+      "volume": 0.1378,
+      "speaker": "SPEAKER_11"
+    },
+    {
+      "end": 194.416,
+      "text": "야",
+      "start": 194.316,
+      "volume": 0.2645,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 194.536,
+      "text": "너",
+      "start": 194.456,
+      "volume": 1,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 194.896,
+      "text": "누구니?",
+      "start": 194.596,
+      "volume": 0.8051,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 195.857,
+      "text": "너",
+      "start": 195.516,
+      "volume": 0.4723,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 196.157,
+      "text": "가짜",
+      "start": 195.897,
+      "volume": 0.7051,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 196.517,
+      "text": "같니?",
+      "start": 196.197,
+      "volume": 0.6543,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 197.678,
+      "text": "너",
+      "start": 197.597,
+      "volume": 0.3122,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 198.098,
+      "text": "대갈통",
+      "start": 197.778,
+      "volume": 0.5854,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 198.258,
+      "text": "날라갔어?",
+      "start": 198.118,
+      "volume": 0.7722,
+      "speaker": "SPEAKER_09"
+    },
+    {
+      "end": 218.271,
+      "text": "얘가",
+      "start": 218.191,
+      "volume": 0.3291,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 218.431,
+      "text": "좀",
+      "start": 218.311,
+      "volume": 0.2545,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 220.093,
+      "text": "생겼습니다.",
+      "start": 218.471,
+      "volume": 0.083,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 220.513,
+      "text": "북쪽에서",
+      "start": 220.133,
+      "volume": 0.2318,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 220.613,
+      "text": "온",
+      "start": 220.553,
+      "volume": 0.2965,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 220.78,
+      "text": "아",
+      "start": 220.679,
+      "volume": 0.338,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 221.234,
+      "text": "같은데",
+      "start": 220.794,
+      "volume": 0.2194,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 221.654,
+      "text": "기놈이",
+      "start": 221.314,
+      "volume": 0.3389,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 222.615,
+      "text": "대자동지를",
+      "start": 222.155,
+      "volume": 0.4755,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 222.856,
+      "text": "찾고",
+      "start": 222.655,
+      "volume": 0.1402,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 223.376,
+      "text": "있었습니다.",
+      "start": 222.876,
+      "volume": 0.1624,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 225.478,
+      "text": "5013",
+      "start": 223.376,
+      "volume": 0.1926,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 225.858,
+      "text": "훈련소",
+      "start": 225.478,
+      "volume": 0.3377,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 226.079,
+      "text": "냄새가",
+      "start": 225.858,
+      "volume": 0.1906,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 227.5,
+      "text": "났습니다.",
+      "start": 226.159,
+      "volume": 0,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 228.061,
+      "text": "두",
+      "start": 227.981,
+      "volume": 0.1181,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 228.581,
+      "text": "놈입니다.",
+      "start": 228.101,
+      "volume": 0.2376,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 229.482,
+      "text": "한쪽은",
+      "start": 229.162,
+      "volume": 0.3415,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 229.742,
+      "text": "남쪽",
+      "start": 229.522,
+      "volume": 0.2559,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 230.343,
+      "text": "형사인데",
+      "start": 229.782,
+      "volume": 0.24,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 230.903,
+      "text": "기놈의",
+      "start": 230.703,
+      "volume": 0.5421,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 231.244,
+      "text": "상대를",
+      "start": 230.923,
+      "volume": 0.1424,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 232.01,
+      "text": "림철영이라고",
+      "start": 231.539,
+      "volume": 0.3824,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 232.565,
+      "text": "불렀습니다.",
+      "start": 232.085,
+      "volume": 0.057,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "end": 244.723,
+      "text": "우리",
+      "start": 244.583,
+      "volume": 0.5214,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 244.923,
+      "text": "좀",
+      "start": 244.763,
+      "volume": 0.456,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 245.363,
+      "text": "서로",
+      "start": 245.123,
+      "volume": 0.287,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 247.444,
+      "text": "믿읍시다",
+      "start": 245.463,
+      "volume": 0.1951,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 247.864,
+      "text": "당분간",
+      "start": 247.484,
+      "volume": 0.4878,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 248.264,
+      "text": "어쨌든",
+      "start": 247.904,
+      "volume": 0.3162,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 248.464,
+      "text": "간에",
+      "start": 248.304,
+      "volume": 0.6351,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 249.524,
+      "text": "파트너잖아",
+      "start": 248.504,
+      "volume": 0.2788,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 250.144,
+      "text": "차기성이",
+      "start": 249.764,
+      "volume": 0.3912,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 250.344,
+      "text": "우리",
+      "start": 250.184,
+      "volume": 0.5119,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 250.725,
+      "text": "같이",
+      "start": 250.524,
+      "volume": 0.1732,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 251.005,
+      "text": "잡아야",
+      "start": 250.765,
+      "volume": 0.4858,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 251.165,
+      "text": "될",
+      "start": 251.045,
+      "volume": 0.5248,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 251.265,
+      "text": "거",
+      "start": 251.205,
+      "volume": 0.3082,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 252.245,
+      "text": "아니에요",
+      "start": 251.305,
+      "volume": 0.2296,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 252.945,
+      "text": "차기성이",
+      "start": 252.425,
+      "volume": 0.3772,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 253.365,
+      "text": "위치",
+      "start": 253.025,
+      "volume": 0.1916,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 253.765,
+      "text": "금방",
+      "start": 253.485,
+      "volume": 0.4397,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 254.425,
+      "text": "파악됩니다",
+      "start": 253.845,
+      "volume": 0.2622,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 255.226,
+      "text": "대한민국",
+      "start": 254.786,
+      "volume": 0.5438,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 255.866,
+      "text": "경찰의",
+      "start": 255.266,
+      "volume": 0.2989,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 256.686,
+      "text": "정보력이",
+      "start": 256.226,
+      "volume": 0.4466,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 258.046,
+      "text": "상당하거든",
+      "start": 256.846,
+      "volume": 0.2927,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 258.967,
+      "text": "차기성이",
+      "start": 258.546,
+      "volume": 0.2759,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 259.247,
+      "text": "위치",
+      "start": 259.027,
+      "volume": 0.1128,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 259.867,
+      "text": "추적되면",
+      "start": 259.307,
+      "volume": 0.1384,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 260.607,
+      "text": "나한테",
+      "start": 260.287,
+      "volume": 0.2258,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 260.787,
+      "text": "제일",
+      "start": 260.627,
+      "volume": 0.2712,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 261.047,
+      "text": "먼저",
+      "start": 260.847,
+      "volume": 0.1928,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 262.587,
+      "text": "말하라우",
+      "start": 261.087,
+      "volume": 0.0239,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 262.9,
+      "text": "기칸",
+      "start": 262.649,
+      "volume": 0.3075,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 263.108,
+      "text": "다음",
+      "start": 262.908,
+      "volume": 0.2317,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 264.148,
+      "text": "나도",
+      "start": 263.148,
+      "volume": 0.0441,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 265.648,
+      "text": "남측",
+      "start": 265.368,
+      "volume": 0.265,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 266.228,
+      "text": "공조수칙을",
+      "start": 265.688,
+      "volume": 0.1233,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 266.548,
+      "text": "철저히",
+      "start": 266.268,
+      "volume": 0.1124,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 269.152,
+      "text": "지키갔어",
+      "start": 266.652,
+      "volume": 0.0077,
+      "speaker": "SPEAKER_06"
+    },
+    {
+      "end": 270.79,
+      "text": "그런다니까요",
+      "start": 269.789,
+      "volume": 0.3291,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "end": 272.33,
+      "text": "이거",
+      "start": 272.15,
+      "volume": 0.3697,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "end": 272.51,
+      "text": "부호",
+      "start": 272.37,
+      "volume": 0.164,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "end": 274.877,
+      "text": "어디",
+      "start": 274.617,
+      "volume": 0.1606,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 275.238,
+      "text": "또",
+      "start": 275.037,
+      "volume": 0.424,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 275.538,
+      "text": "혼자",
+      "start": 275.318,
+      "volume": 0.4018,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 276.038,
+      "text": "틀려고요?",
+      "start": 275.598,
+      "volume": 0.4819,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "end": 276.619,
+      "text": "공조",
+      "start": 276.399,
+      "volume": 0.3186,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 276.939,
+      "text": "수사",
+      "start": 276.639,
+      "volume": 0.0378,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 278.94,
+      "text": "믿어보갔어.",
+      "start": 277.179,
+      "volume": 0.217,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 281.263,
+      "text": "닥치고",
+      "start": 280.823,
+      "volume": 0.2362,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 281.735,
+      "text": "기다려라.",
+      "start": 281.304,
+      "volume": 0.1732,
+      "speaker": "SPEAKER_10"
+    },
+    {
+      "end": 282.124,
+      "text": "네",
+      "start": 282.004,
+      "volume": 0.2649,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 282.584,
+      "text": "목줄은",
+      "start": 282.164,
+      "volume": 0.3486,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 282.824,
+      "text": "내가",
+      "start": 282.624,
+      "volume": 0.2416,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 283.285,
+      "text": "반드시",
+      "start": 282.885,
+      "volume": 0.3737,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 283.465,
+      "text": "끊어",
+      "start": 283.325,
+      "volume": 0.7728,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 283.925,
+      "text": "주갔어.",
+      "start": 283.485,
+      "volume": 0.202,
+      "speaker": "SPEAKER_12"
+    },
+    {
+      "end": 284.326,
+      "text": "야",
+      "start": 284.266,
+      "volume": 0.9319,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 284.466,
+      "text": "근데",
+      "start": 284.346,
+      "volume": 0.4316,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 285.006,
+      "text": "어쩌니?",
+      "start": 284.506,
+      "volume": 0.3334,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 286.168,
+      "text": "여기가",
+      "start": 285.948,
+      "volume": 0.7063,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 286.59,
+      "text": "너하고",
+      "start": 286.208,
+      "volume": 0.6419,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 286.71,
+      "text": "그",
+      "start": 286.59,
+      "volume": 0.4846,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 287.01,
+      "text": "남한",
+      "start": 286.769,
+      "volume": 0.5392,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 287.23,
+      "text": "동무",
+      "start": 287.049,
+      "volume": 0.4264,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 287.769,
+      "text": "무덤이야.",
+      "start": 287.349,
+      "volume": 0.4497,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 289.51,
+      "text": "야",
+      "start": 289.41,
+      "volume": 0.6367,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 289.631,
+      "text": "또",
+      "start": 289.531,
+      "volume": 0.5346,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 289.831,
+      "text": "날도",
+      "start": 289.671,
+      "volume": 0.9033,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 290.471,
+      "text": "알.",
+      "start": 289.871,
+      "volume": 0.3922,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 290.812,
+      "text": "잘가라",
+      "start": 290.511,
+      "volume": 0.6534,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "end": 309.217,
+      "text": "저",
+      "start": 309.017,
+      "volume": 0.9116,
+      "speaker": "SPEAKER_06"
+    },
+    {
+      "end": 309.717,
+      "text": "새끼들",
+      "start": 309.217,
+      "volume": 0.5705,
+      "speaker": "SPEAKER_06"
+    },
+    {
+      "end": 310.077,
+      "text": "뭐야?",
+      "start": 309.717,
+      "volume": 0.4086,
+      "speaker": "SPEAKER_06"
+    }
+  ]
+}
