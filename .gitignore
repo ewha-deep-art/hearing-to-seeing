@@ -1,10 +1,16 @@
 data/input/*
 data/output/*
-# evaluation data: gold transcripts and the clip snapshots they are scored against
-!data/output/golden/
-!data/output/clips/
-data/output/golden/*.bak
-!data/input/.gitkeep
+# evaluation data: gold transcripts and the hand-made clip tags (the clips come from Supabase)
+!data/input/golden/
+!data/input/clips/
+data/input/clips/*
+!data/input/clips/tags.json
+# evaluation reports (run.py writes the rest of data/output/eval/<date>/ too; only the report is kept)
+!data/output/eval/
+data/output/eval/*
+!data/output/eval/*/
+data/output/eval/*/*
+!data/output/eval/*/report.md
 *.pt
 __pycache__/
 .pytest_cache/
