@@ -32,4 +32,4 @@ docs: README에 설치 방법 추가
 
 ## 작업 목록
 
-상세 작업 필요 목록은 [docs/TODO.md](docs/TODO.md)를 확인한다.
+남은 과제는 [docs/TODO.md](docs/TODO.md)를 확인한다.

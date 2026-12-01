@@ -32,7 +32,7 @@ RETRY_WAIT = 5
 # Forced-alignment model for word timings (the server's `align_model_name`).
 # WhisperX's Korean default (kresnik/wav2vec2-large-xlsr-korean) stretched
 # words over laughter and music; this one put 95% of word starts within 0.2 s
-# of the reference instead of 86% (docs/STT_TUNING.md).
+# of the reference instead of 86% (evaluation/README.md).
 ALIGN_MODEL = "w11wo/wav2vec2-xls-r-300m-korean"
 # The aligner depends on the language, so an unspecified one is detected
 # first with the fastest model.
@@ -124,7 +124,7 @@ def _request(
 ) -> dict:
     # min/max_speakers hints changed nothing on the test clips, but an exact
     # count that is at least the real one splits voices diarization merged
-    # (docs/STT_TUNING.md); without one, diarization picks the count itself.
+    # (evaluation/README.md); without one, diarization picks the count itself.
     data = {"align": "true", "diarize": "true" if diarize else "false"}
     if language:
         data["language"] = language

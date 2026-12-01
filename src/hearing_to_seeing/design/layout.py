@@ -26,7 +26,7 @@ FONT_BOLD = True
 # of it instead (volume.py). Keeping the size fixed stops the line from
 # reflowing word by word.
 # TODO: BASE_FONT_SIZE는 임시 값 — Netflix Timed Text Style Guide, BBC Subtitle
-#       Guidelines, WCAG 등 접근성 표준 조사 후 기획서 §다음 논의 필요 사항에 따라 최종값 확정 필요.
+#       Guidelines, WCAG 등 접근성 표준 조사 후 최종값 확정 필요.
 BASE_FONT_SIZE = 64
 
 # The space next to a whispered word is narrowed to that word's width scale
