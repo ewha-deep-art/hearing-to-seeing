@@ -617,6 +617,7 @@ def test_a_refused_audio_stream_is_asked_for_again(monkeypatch, tmp_path):
         return "audio-source.webm"
 
     monkeypatch.setattr(media, "_download", download)
+    monkeypatch.setattr(media, "tool", lambda name: name)  # CI has no ffmpeg
     assert media.download_audio("https://youtu.be/x", str(tmp_path)) == "audio-source.webm"
     assert asked == [media.AUDIO_FORMAT, media.AUDIO_FORMAT, media.AUDIO_FALLBACK_FORMAT]
 
